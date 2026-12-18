@@ -7,7 +7,7 @@ docker-build:
 	docker build -t $(DOCKER_IMAGE) . 
 
 gen: docker-build 
-	docker run  --user "$(id -u):$(id -g)"  --rm -v $(abspath $(PROTO_ROOT)):/app $(DOCKER_IMAGE) \
+	docker run  --user "$$(id -u):$$(id -g)"  --rm -v $(abspath $(PROTO_ROOT)):/app $(DOCKER_IMAGE) \
 	bash -c '\
 		set -e; \
 		for dir in account pagination; do \
@@ -29,8 +29,8 @@ gen: docker-build
 		done \
 		'
 	rm -f go.mod go.sum 
-	go mod init contract
+	go mod init github.com/pantyushenko/contracts
 	go mod tidy
 
 clean: 
-	find account pagination -type d -name go -exec rm -rf {} \;
+	find account pagination -type d -name go -prune -exec rm -rf {} +
