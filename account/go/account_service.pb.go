@@ -299,7 +299,7 @@ func (x *DeleteUserRequest) GetUserId() uint64 {
 type UpdateUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        uint64                 `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	User          *User                  `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
+	UpdateUser    *UpdateUser            `protobuf:"bytes,2,opt,name=update_user,json=updateUser,proto3" json:"update_user,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -341,9 +341,9 @@ func (x *UpdateUserRequest) GetUserId() uint64 {
 	return 0
 }
 
-func (x *UpdateUserRequest) GetUser() *User {
+func (x *UpdateUserRequest) GetUpdateUser() *UpdateUser {
 	if x != nil {
-		return x.User
+		return x.UpdateUser
 	}
 	return nil
 }
@@ -369,10 +369,11 @@ const file_account_service_proto_rawDesc = "" +
 	"pagination\x18\x02 \x01(\v2\x16.pagination.PaginationR\n" +
 	"pagination\",\n" +
 	"\x11DeleteUserRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\"O\n" +
+	"\auser_id\x18\x01 \x01(\x04R\x06userId\"b\n" +
 	"\x11UpdateUserRequest\x12\x17\n" +
-	"\auser_id\x18\x01 \x01(\x04R\x06userId\x12!\n" +
-	"\x04user\x18\x02 \x01(\v2\r.account.UserR\x04user2\x8f\x04\n" +
+	"\auser_id\x18\x01 \x01(\x04R\x06userId\x124\n" +
+	"\vupdate_user\x18\x02 \x01(\v2\x13.account.UpdateUserR\n" +
+	"updateUser2\x8f\x04\n" +
 	"\aAccount\x12g\n" +
 	"\n" +
 	"CreateUser\x12\x1a.account.CreateUserRequest\x1a\x16.google.protobuf.Empty\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1aaccount/api/v1/create_user\x12d\n" +
@@ -406,7 +407,8 @@ var file_account_service_proto_goTypes = []any{
 	(*CreateUser)(nil),        // 7: account.CreateUser
 	(*User)(nil),              // 8: account.User
 	(*_go.Pagination)(nil),    // 9: pagination.Pagination
-	(*emptypb.Empty)(nil),     // 10: google.protobuf.Empty
+	(*UpdateUser)(nil),        // 10: account.UpdateUser
+	(*emptypb.Empty)(nil),     // 11: google.protobuf.Empty
 }
 var file_account_service_proto_depIdxs = []int32{
 	7,  // 0: account.CreateUserRequest.user:type_name -> account.CreateUser
@@ -414,17 +416,17 @@ var file_account_service_proto_depIdxs = []int32{
 	9,  // 2: account.GetUsersRequest.pagination:type_name -> pagination.Pagination
 	8,  // 3: account.GetUsersResponse.users:type_name -> account.User
 	9,  // 4: account.GetUsersResponse.pagination:type_name -> pagination.Pagination
-	8,  // 5: account.UpdateUserRequest.user:type_name -> account.User
+	10, // 5: account.UpdateUserRequest.update_user:type_name -> account.UpdateUser
 	0,  // 6: account.Account.CreateUser:input_type -> account.CreateUserRequest
 	1,  // 7: account.Account.GetUser:input_type -> account.GetUserRequest
 	3,  // 8: account.Account.GetUsers:input_type -> account.GetUsersRequest
 	5,  // 9: account.Account.DeleteUsers:input_type -> account.DeleteUserRequest
 	6,  // 10: account.Account.UpdateUser:input_type -> account.UpdateUserRequest
-	10, // 11: account.Account.CreateUser:output_type -> google.protobuf.Empty
+	11, // 11: account.Account.CreateUser:output_type -> google.protobuf.Empty
 	2,  // 12: account.Account.GetUser:output_type -> account.GetUserResponse
 	4,  // 13: account.Account.GetUsers:output_type -> account.GetUsersResponse
-	10, // 14: account.Account.DeleteUsers:output_type -> google.protobuf.Empty
-	10, // 15: account.Account.UpdateUser:output_type -> google.protobuf.Empty
+	11, // 14: account.Account.DeleteUsers:output_type -> google.protobuf.Empty
+	11, // 15: account.Account.UpdateUser:output_type -> google.protobuf.Empty
 	11, // [11:16] is the sub-list for method output_type
 	6,  // [6:11] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name

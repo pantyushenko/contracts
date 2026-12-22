@@ -65,7 +65,5 @@ message DeleteUserRequest {
 
 message UpdateUserRequest {
   uint64 user_id = 1;
-  User user = 2;
+  UpdateUser update_user = 2;
 }
-
-
